@@ -1,0 +1,90 @@
+Viết 1 app học tập đơn giản đẹp bằng python gồm có
+	- 1 frame để bật nhạc/tạm dừng, thời gian nhạc đã chạy
+	- 1 fame để hiển thị giờ đã học, có nút bắt đầu và tạm dừng, nút kết thúc
+		+ khi ấn bắt đầu thì thời gian sẽ chạy, giây -> phút -> giờ
+	- dữ liệu cần lưu lại vào 1 trang csv để có thể phân tích sau này gồm
+	+ cột ngày học  (dd/mm/yy),
+	+ số giờ học (được tính khi bật nút bắt đầu học và kết thúc khi ấn nút kết thúc) thời gian tính bằng phút
+	+ thời gian đã học (ví dụ từ 20:24 - 22:02),
+
+
+	- dữ liệu sẽ được thông kê  ở 1 notebook khác của app, tên đó hiển thị đơn giản các cột
+	- ngày thàng, cột số giờ học
+	- cho phép chọn hiển thị ngày tùy chỉnh, tháng tùy chỉnh, tuần tùy chỉnh
+
+
+	###
+
+- Chỉnh sửa giao diện trông đẹp hơn, thân thiện hơn, bo góc
+- các frame viền mỏng nhẹ
+- phần nhạc nền thiết kế giống như 1 phần mềm phát nhạc (biểu tượng...), list nhạc được lấy sẵn cùng thư mục
+- phần thời gian học thiết kế bắt mắt hơn, các nút thiết kế lại
+
+- phần thống kê, hiển thị kết quả theo biểu đồ dạng cột, 
+
+
+### 
+sửa giao diện phát nhạc
+- chuyển bg app thành dark
+- kích thước cửa sổ nhỏ gọn, bố cục app gọn gàng
+- bố cục phát nhạc chỉ chiếm 1/4 góc phải trên app, còn lại là thời gian học (bỏ hiển thị thanh trượt nhạc... chỉ giữ nút play/dừng, tên bài)
+
+
+### 
+- sửa lại style notebook nhìn đẹp mắt hơn
+- sửa lại phần chọn ngày để hiển thị biểu đồ, phần ngày ở biểu đồ chỉ cần ghi ngày/tháng (dd/mm) (bỏ tên đường x:y)
+- hiển thị biểu đồ có bg trắng
+- tối ưu phần lọc ngày cho hiệu quả nhất (ngày bắt đầu -> ngày kết thúc)
+- đưa phần tổng giờ học lên ngang dòng với ngày lọc
+
+####
+
+- thu hẹp phần notebook lại gọn hơn, chiếm ít không gian thôi
+- phần lọc có sẵn nút cho tuần này và tháng này
+
+
+
+###
+sửa lỗi: pygame 2.6.1 (SDL 2.28.4, Python 3.11.9)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Traceback (most recent call last):
+  File "C:\Users\PC\Documents\Project\S-Study\code4.py", line 802, in <module>
+    app = StudyApp(root)
+          ^^^^^^^^^^^^^^
+  File "C:\Users\PC\Documents\Project\S-Study\code4.py", line 96, in __init__
+    self.create_stats_tab()
+  File "C:\Users\PC\Documents\Project\S-Study\code4.py", line 473, in create_stats_tab
+    self.load_stats()
+  File "C:\Users\PC\Documents\Project\S-Study\code4.py", line 706, in load_stats
+    next(reader, None)
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x96 in position 35: invalid start byte
+
+- sửa lỗi không hiện biểu đồ cho các tùy chọn ngày / tháng / môn 
+- phần thời gian học môn gì chỉ cần hiển thị giờ + phút cho gọn
+- sửa lỗi trong csv bị lỗi font chữ
+- lỗi : C:\Users\PC\Documents\Project\S-Study\code4.py:691: UserWarning: Tight layout not applied. The bottom and top margins cannot be made large enough to accommodate all Axes decorations.
+  self.fig.tight_layout()
+
+
+### 16/1/26
+
+- thêm mục thêm dữ liệu bằng tay (trong trường hợp học nhưng quên ghi lại) gồm tên môn/ ngày / thời gian đã học / bắt đầu lúc hoặc kết thúc lúc ... tự điền phần còn lại
+
+
+### 18/1/26
+
+thêm 1 tính năng cho study_tab.py  
+- có 1 nút nhỏ (dạng box, notext) trên cùng bên phải của notebook cho phép bật/tắt chỉ hiển thị thời gian đang chạy, ẩn các nút khác trên hình
+- kiểu như tinh gọn bố cục để khi bật chỉ focus vào time, khi tắt thì về giao diện ban đầu
+- thêm phần hiện logo cho app trong mục icon/icon.png và icon.ico
+
+
+
+LỆNH CMD CHUẨN
+# Bước 1: Xóa build cũ
+rmdir /s /q build dist
+del /q *.spec
+
+# Bước 2: Build EXE
+pyinstaller --onefile --windowed --icon=icon/icon.ico --add-data "icon;icon" --add-data "tabs;tabs" --hidden-import=tabs.study_tab --hidden-import=tabs.stats_tab --hidden-import=tabs.subjects_tab --name "StudyMaster" --clean main.py
